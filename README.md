@@ -101,3 +101,5 @@ ledger serve [--allow-accept]  ledger install claude|cursor|gemini|vscode
 21 tests: frontmatter parsing (escapes, lists, comments), glob semantics, supersession, BM25 ranking, diff parsing and violations, decision writing, lint, every MCP method in-process and the real server over stdio (including a parse error and a batch request), the pre-commit flow against a real git repo, and `install` for all four agents.
 
 MIT licensed.
+
+If it keeps your agent from undoing a decision, a star or a follow is appreciated.
