@@ -1,4 +1,5 @@
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -178,7 +179,7 @@ def test_mcp_over_stdio_subprocess(repo):
     ]
     stdin = "\n".join(m if isinstance(m, str) else json.dumps(m) for m in msgs) + "\n"
     p = subprocess.run([sys.executable, "-m", "decision_ledger", "--root", str(repo), "serve"], input=stdin, capture_output=True,
-                       text=True, env={"PYTHONPATH": str(SRC), "PATH": "/usr/bin:/bin"}, timeout=30)
+                       text=True, env={**os.environ, "PYTHONPATH": str(SRC)}, timeout=30)
     out = [json.loads(line) for line in p.stdout.splitlines()]
     assert out[0]["result"]["serverInfo"]["name"] == "decision-ledger"
     assert out[1]["result"]["structuredContent"]["results"][0]["id"] == 1
@@ -190,8 +191,8 @@ def test_mcp_over_stdio_subprocess(repo):
 
 def git(repo, *args):
     subprocess.run(["git", *args], cwd=repo, check=True, capture_output=True,
-                   env={"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t",
-                        "PATH": "/usr/bin:/bin", "HOME": str(repo)})
+                   env={**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t",
+                        "GIT_COMMITTER_EMAIL": "t@t"})
 
 
 def test_cli_check_staged_as_pre_commit(repo, capsys):
