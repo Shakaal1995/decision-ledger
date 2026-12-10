@@ -135,7 +135,15 @@ def cmd_install(a) -> int:
     return 0
 
 
+def _safe_console() -> None:
+    """Windows consoles and CI pipes may not be UTF-8; never crash on a symbol."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure") and (stream.encoding or "").lower().replace("-", "") != "utf8":
+            stream.reconfigure(errors="replace")
+
+
 def main(argv: list[str] | None = None) -> int:
+    _safe_console()
     p = argparse.ArgumentParser(prog="ledger", description="Architecture decisions your coding agent actually reads")
     p.add_argument("--version", action="version", version=f"decision-ledger {__version__}")
     p.add_argument("--root", help="repository root (default: git top level)")
